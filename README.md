@@ -1,6 +1,5 @@
 # Secret-Oktober
 Redesigning a website for small businesses
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,23 +7,123 @@ Redesigning a website for small businesses
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Oktober | Goth, punk and alternative store in Austin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&amp;family=Pirata+One&amp;display=swap">
-<style>body{margin:0}a{color:#f1eaf4}a:hover{color:#d9b8ec}</style>
+<style>
+body{margin:0;background:#1e1126;color:#f1eaf4;font:17px/1.55 Archivo,sans-serif}
+a{color:#f1eaf4}
+a:hover{color:#d9b8ec}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:16px 32px;border-bottom:1px solid #6d527c}
+nav{display:flex;flex-wrap:wrap;gap:28px}
+nav a{text-decoration:none;padding:12px 0}
+.wrap{max-width:1120px;margin:0 auto;padding:56px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.logo,h1,h2{font-family:'Pirata One',serif;font-weight:400}
+.logo{font-size:30px}
+h1{margin:0 0 20px;font-size:clamp(48px,7vw,84px);line-height:1}
+h2{margin:0 0 24px;font-size:44px}
+h3{margin:14px 0 4px;font-size:22px}
+.big{font-size:20px}
+.soft{margin:0;color:#c9b9d1}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;text-decoration:none;font-weight:700;border:2px solid #f1eaf4}
+.button.main{background:#f1eaf4;color:#1e1126}
+img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#3a2547}
+.tall{aspect-ratio:4/5}
+.banner{background:#8f1230;padding:16px 24px;text-align:center;font-weight:700}
+.tags{margin-top:36px}
+.tags span{border:1px solid #9d7fae;padding:8px 16px}
+table{width:100%;border-collapse:collapse;text-align:left}
+tr{border-bottom:1px solid #6d527c}
+td{padding:12px}
+.next{background:#8f1230;font-weight:700}
+.holiday{width:auto;max-width:100%;aspect-ratio:auto;margin:24px auto 0}
+footer{background:#110916}
+</style>
 </head>
 <body>
-<div style="background:#1e1126;color:#f1eaf4;font:17px/1.55 Archivo,sans-serif">
-<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:16px 32px;border-bottom:1px solid #6d527c"><span style="font:30px 'Pirata One',serif">Secret Oktober</span><nav style="display:flex;flex-wrap:wrap;gap:28px"><a href="#visit" style="text-decoration:none;padding:12px 0">Visit</a><a href="#hours" style="text-decoration:none;padding:12px 0">Hours</a><a href="#shop" style="text-decoration:none;padding:12px 0">What we carry</a><a href="#contact" style="text-decoration:none;padding:12px 0">Contact</a></nav></header>
-<section id="visit" style="max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center">
-<div><h1 style="margin:0 0 20px;font:400 clamp(48px,7vw,84px)/1 'Pirata One',serif">Austin’s home for goth, punk and alternative style</h1>
-<p style="margin:0 0 24px;font-size:20px">Open daily 12 to 7 pm, except holidays.<br>5318 Menchaca Road, Austin, TX 78745</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://www.google.com/maps/search/?api=1&amp;query=5318+Menchaca+Road+Austin+TX+78745" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;text-decoration:none;font-weight:700;border:2px solid #f1eaf4;background:#f1eaf4;color:#1e1126">Get directions</a><a href="tel:+15128974803" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;text-decoration:none;font-weight:700;border:2px solid #f1eaf4">Call the shop</a></div></div>
-<img src="images/storefront.png" alt="Secret Oktober storefront" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#3a2547">
+
+<header>
+  <span class="logo">Secret Oktober</span>
+  <nav>
+    <a href="#visit">Visit</a>
+    <a href="#hours">Hours</a>
+    <a href="#shop">What we carry</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="visit" class="wrap grid" style="align-items:center">
+  <div>
+    <h1>Austin’s home for goth, punk and alternative style</h1>
+    <p class="big">Open daily 12 to 7 pm, except holidays.<br>5318 Menchaca Road, Austin, TX 78745</p>
+    <div class="row">
+      <a class="button main" href="https://www.google.com/maps/search/?api=1&amp;query=5318+Menchaca+Road+Austin+TX+78745">Get directions</a>
+      <a class="button" href="tel:+15128974803">Call the shop</a>
+    </div>
+  </div>
+  <img class="tall" src="images/storefront.png" alt="Secret Oktober storefront">
 </section>
-<div style="background:#8f1230;padding:16px 24px;text-align:center;font-weight:700">Closed Thursday, Dec 24 and Friday, Dec 25</div>
-<section id="shop" style="max-width:1120px;margin:0 auto;padding:56px 24px"><h2 style="margin:0 0 24px;font:400 44px 'Pirata One',serif">What we carry</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px"><div><img src="images/clothing.jpg" alt="Clothing and hosiery" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#3a2547"><h3 style="margin:14px 0 4px;font-size:22px">Clothing and hosiery</h3><p style="margin:0;color:#c9b9d1">All genders, and all sizes when possible.</p></div><div><img src="images/jewelry.jpg" alt="Jewelry" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#3a2547"><h3 style="margin:14px 0 4px;font-size:22px">Jewelry</h3><p style="margin:0;color:#c9b9d1">Including body jewelry.</p></div><div><img src="images/extras.jpg" alt="T-shirts, pins and patches" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#3a2547"><h3 style="margin:14px 0 4px;font-size:22px">Tees and extras</h3><p style="margin:0;color:#c9b9d1">T-shirts, pins, patches, stickers and belts.</p></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:36px"><span style="border:1px solid #9d7fae;padding:8px 16px">Goth</span><span style="border:1px solid #9d7fae;padding:8px 16px">Post-Punk</span><span style="border:1px solid #9d7fae;padding:8px 16px">Darkwave</span><span style="border:1px solid #9d7fae;padding:8px 16px">80s</span><span style="border:1px solid #9d7fae;padding:8px 16px">90s</span><span style="border:1px solid #9d7fae;padding:8px 16px">Punk</span><span style="border:1px solid #9d7fae;padding:8px 16px">Emo</span><span style="border:1px solid #9d7fae;padding:8px 16px">Horror</span><span style="border:1px solid #9d7fae;padding:8px 16px">Industrial</span><span style="border:1px solid #9d7fae;padding:8px 16px">Metal</span><span style="border:1px solid #9d7fae;padding:8px 16px">Alternative</span></div>
-<p style="margin:28px 0 0;font-size:20px">In-store only. New finds almost every day. <a href="https://instagram.com/secretoktober23">See them on Instagram</a></p></section>
-<section id="hours" style="max-width:1120px;margin:0 auto;padding:56px 24px"><h2 style="margin:0 0 24px;font:400 44px 'Pirata One',serif">Holiday hours</h2><table style="width:100%;border-collapse:collapse;text-align:left"><tr style="border-bottom:1px solid #6d527c;background:#8f1230;font-weight:700"><td style="padding:12px">Dec 24, Christmas Eve</td><td style="padding:12px">Closed</td></tr><tr style="border-bottom:1px solid #6d527c;background:#8f1230;font-weight:700"><td style="padding:12px">Dec 25, Christmas Day</td><td style="padding:12px">Closed</td></tr><tr style="border-bottom:1px solid #6d527c;"><td style="padding:12px">Dec 31, New Year’s Eve</td><td style="padding:12px">Closed</td></tr><tr style="border-bottom:1px solid #6d527c;"><td style="padding:12px">Jan 1, New Year’s Day</td><td style="padding:12px">Closed</td></tr><tr style="border-bottom:1px solid #6d527c;"><td style="padding:12px">Easter</td><td style="padding:12px">Closed</td></tr><tr style="border-bottom:1px solid #6d527c;"><td style="padding:12px">July 4</td><td style="padding:12px">Closed</td></tr><tr style="border-bottom:1px solid #6d527c;"><td style="padding:12px">Oct 31, Halloween</td><td style="padding:12px">12 to 5 pm</td></tr><tr style="border-bottom:1px solid #6d527c;"><td style="padding:12px">Thanksgiving Eve</td><td style="padding:12px">12 to 4 pm</td></tr><tr style="border-bottom:1px solid #6d527c;"><td style="padding:12px">Thanksgiving</td><td style="padding:12px">Closed</td></tr></table><img src="images/krampushours.jpg" alt="Current holiday hours" style="display:block;max-width:100%;margin:24px auto 0"></section>
-<footer id="contact" style="background:#110916"><div style="max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px"><div><h2 style="margin:0 0 24px;font:400 44px 'Pirata One',serif">Come say hi</h2><p style="margin:0">Crockett Shopping Center<br>5318 Menchaca Road<br>Austin, TX 78745</p></div><div><p style="margin:0 0 12px">Call or text <a href="tel:+15128974803">(512) 897-4803</a></p><p style="margin:0;display:flex;gap:20px;flex-wrap:wrap"><a href="https://www.facebook.com/secretoktoberstore/">Facebook</a><a href="https://instagram.com/secretoktober23">Instagram</a><a href="https://www.tiktok.com/@secretoktoberstore">TikTok</a></p><p style="margin:20px 0 0;color:#c9b9d1">In Austin for almost 23 years.</p></div></div></footer>
-</div>
+
+<div class="banner">Closed Thursday, Dec 24 and Friday, Dec 25</div>
+
+<section id="shop" class="wrap">
+  <h2>What we carry</h2>
+  <div class="grid">
+    <div>
+      <img src="images/clothing.jpg" alt="Clothing and hosiery">
+      <h3>Clothing and hosiery</h3>
+      <p class="soft">All genders, and all sizes when possible.</p>
+    </div>
+    <div>
+      <img src="images/jewelry.jpg" alt="Jewelry">
+      <h3>Jewelry</h3>
+      <p class="soft">Including body jewelry.</p>
+    </div>
+    <div>
+      <img src="images/extras.jpg" alt="T-shirts, pins and patches">
+      <h3>Tees and extras</h3>
+      <p class="soft">T-shirts, pins, patches, stickers and belts.</p>
+    </div>
+  </div>
+  <div class="row tags">
+    <span>Goth</span><span>Post-Punk</span><span>Darkwave</span><span>80s</span><span>90s</span><span>Punk</span>
+    <span>Emo</span><span>Horror</span><span>Industrial</span><span>Metal</span><span>Alternative</span>
+  </div>
+  <p class="big">In-store only. New finds almost every day. <a href="https://instagram.com/secretoktober23">See them on Instagram</a></p>
+</section>
+
+<section id="hours" class="wrap">
+  <h2>Holiday hours</h2>
+  <table>
+    <tr class="next"><td>Dec 24, Christmas Eve</td><td>Closed</td></tr>
+    <tr class="next"><td>Dec 25, Christmas Day</td><td>Closed</td></tr>
+    <tr><td>Dec 31, New Year’s Eve</td><td>Closed</td></tr>
+    <tr><td>Jan 1, New Year’s Day</td><td>Closed</td></tr>
+    <tr><td>Easter</td><td>Closed</td></tr>
+    <tr><td>July 4</td><td>Closed</td></tr>
+    <tr><td>Oct 31, Halloween</td><td>12 to 5 pm</td></tr>
+    <tr><td>Thanksgiving Eve</td><td>12 to 4 pm</td></tr>
+    <tr><td>Thanksgiving</td><td>Closed</td></tr>
+  </table>
+  <img class="holiday" src="images/krampushours.jpg" alt="Current holiday hours">
+</section>
+
+<footer id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Come say hi</h2>
+      <p>Crockett Shopping Center<br>5318 Menchaca Road<br>Austin, TX 78745</p>
+    </div>
+    <div>
+      <p>Call or text <a href="tel:+15128974803">(512) 897-4803</a></p>
+      <p class="row">
+        <a href="https://www.facebook.com/secretoktoberstore/">Facebook</a>
+        <a href="https://instagram.com/secretoktober23">Instagram</a>
+        <a href="https://www.tiktok.com/@secretoktoberstore">TikTok</a>
+      </p>
+      <p class="soft">In Austin for almost 23 years.</p>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
