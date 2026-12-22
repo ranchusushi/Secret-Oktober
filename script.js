@@ -34,3 +34,30 @@ document.getElementById("day")?.addEventListener("input",e=>{
   const h=hoursFor(...e.target.value.split("-").map(Number));
   out.textContent=h?"We’re open "+clock(h[0])+" to "+clock(h[1])+" that day.":"We’re closed that day.";
 });
+
+// Banner and highlighted rows for closures in the next 7 days
+const soon=[],nowDay=new Date(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date())+"T12:00");
+for(let i=0;i<7;i++){
+  const d=new Date(nowDay);d.setDate(d.getDate()+i);
+  if(!hoursFor(d.getFullYear(),d.getMonth()+1,d.getDate())){
+    soon.push(d.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"}));
+    document.querySelector('tr[data-d="'+(d.getMonth()+1)+"-"+d.getDate()+'"]')?.classList.add("soon");
+  }
+}
+const banner=document.getElementById("banner");
+if(banner&&soon.length){banner.textContent="Closed "+soon.join(" and ");banner.hidden=false;}
+document.querySelectorAll(".genre").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".genre").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const a=document.createElement("a");
+  a.href="sms:+15128974803";a.textContent="text the shop";
+  document.getElementById("pick").replaceChildren("Looking for "+b.textContent+"? Come in, or ",a," to ask what’s in.");
+}));
+document.getElementById("bats")?.addEventListener("click",()=>{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<18;i++){
+    const s=document.createElement("span");
+    s.className="bat";s.textContent="🦇";s.setAttribute("aria-hidden","true");
+    s.style.left=Math.random()*90+"vw";s.style.animationDelay=Math.random()+"s";
+    document.body.append(s);setTimeout(()=>s.remove(),4500);
+  }
+});

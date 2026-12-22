@@ -6,25 +6,25 @@
 <title>Secret Oktober | Alternative clothing in Austin, TX</title>
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
-<nav class="wrap" aria-label="Main">
-  <a href="index.html" aria-current="page">Home</a>
-  <a href="shop.html">The shop</a>
-  <a href="hours.html">Hours</a>
-  <a href="visit.html">Visit</a>
-</nav>
-<header class="wrap">
-  <img src="https://www.secret-oktober.com/images/raven_logo.png" alt="Secret Oktober raven logo">
-  <h1>Secret Oktober</h1>
-  <p id="status" role="status"></p>
-  <p>Alternative clothing and accessories in Austin, Texas.<br>Open 12–7 pm every day, except <a href="hours.html">holidays</a>.</p>
-</header>
-<footer class="wrap">
-  <a href="https://www.facebook.com/secretoktoberstore/">Facebook</a>,
-  <a href="https://instagram.com/secretoktober23">Instagram</a> and
-  <a href="https://www.tiktok.com/@secretoktoberstore">TikTok</a>
-</footer>
+<nav aria-label="Main"><a class="brand" href="index.html">Secret Oktober</a><div><a href="index.html" aria-current="page">Home</a><a href="visit.html">Visit</a><a href="hours.html">Hours</a><a href="shop.html">What we carry</a><a href="arrivals.html">New arrivals</a><a href="events.html">Events</a><a href="#contact">Contact</a></div></nav>
+<main>
+<div class="wrap two hero"><div><h1>Austin’s home for goth, punk and alternative style</h1><p id="status" role="status"></p>
+<p>Open daily 12 to 7 pm, except holidays.<br>5318 Menchaca Road, Austin, TX 78745</p><p><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=5318+Menchaca+Road+Austin+TX+78745">Get directions</a> <a class="btn" href="tel:+15128974803">Call the shop</a></p></div>
+<img class="arch" src="storefront.png" alt="Secret Oktober storefront"></div>
+<p id="banner" hidden></p>
+<section class="wrap"><h2>What we carry</h2><div class="two"><div><div class="photo arch"><span>Clothing and hosiery photo</span><img src="clothing.jpg" alt="Clothing and hosiery" onerror="this.remove()"></div><h3>Clothing and hosiery</h3><p>All genders, and all sizes when possible.</p></div><div><div class="photo arch"><span>Jewelry photo</span><img src="jewelry.jpg" alt="Jewelry" onerror="this.remove()"></div><h3>Jewelry</h3><p>Including body jewelry.</p></div><div><div class="photo arch"><span>Tees and extras photo</span><img src="tees.jpg" alt="Tees and extras" onerror="this.remove()"></div><h3>Tees and extras</h3><p>T-shirts, pins, patches, stickers and belts.</p></div></div><p><button type="button" class="genre" aria-pressed="false">Goth</button><button type="button" class="genre" aria-pressed="false">Post-Punk</button><button type="button" class="genre" aria-pressed="false">Darkwave</button><button type="button" class="genre" aria-pressed="false">80s</button><button type="button" class="genre" aria-pressed="false">90s</button><button type="button" class="genre" aria-pressed="false">Punk</button><button type="button" class="genre" aria-pressed="false">Emo</button><button type="button" class="genre" aria-pressed="false">Horror</button><button type="button" class="genre" aria-pressed="false">Industrial</button><button type="button" class="genre" aria-pressed="false">Metal</button><button type="button" class="genre" aria-pressed="false">Alternative</button></p><p id="pick" aria-live="polite"></p>
+<p>In-store only. New finds almost every day. <a href="arrivals.html">See new arrivals</a> or <a href="events.html">upcoming events</a>.</p></section>
+<section class="wrap"><h2>Holiday hours</h2><table><tr data-d="12-24"><td>Dec 24, Christmas Eve</td><td>Closed</td></tr><tr data-d="12-25"><td>Dec 25, Christmas Day</td><td>Closed</td></tr><tr data-d="12-31"><td>Dec 31, New Year’s Eve</td><td>Closed</td></tr><tr data-d="1-1"><td>Jan 1, New Year’s Day</td><td>Closed</td></tr><tr data-d=""><td>Easter</td><td>Closed</td></tr><tr data-d="7-4"><td>July 4</td><td>Closed</td></tr><tr data-d="10-31"><td>Oct 31, Halloween</td><td>12 to 5 pm</td></tr><tr data-d=""><td>Thanksgiving Eve</td><td>12 to 4 pm</td></tr><tr data-d=""><td>Thanksgiving</td><td>Closed</td></tr></table><p><label for="day">Check a date</label> <input type="date" id="day"></p><p id="answer" aria-live="polite"></p></section>
+</main>
+
+<footer id="contact"><div class="wrap two">
+<div><h2>Come say hi</h2><p>Crockett Shopping Center<br>5318 Menchaca Road<br>Austin, TX 78745</p></div>
+<div><p>Call or text <a href="tel:+15128974803">(512) 897-4803</a></p>
+<p><a href="mailto:secretoktober23@gmail.com">secretoktober23@gmail.com</a></p>
+<p><a class="icon" href="https://www.facebook.com/secretoktoberstore/" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a class="icon" href="https://instagram.com/secretoktober23" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a class="icon" href="https://www.tiktok.com/@secretoktoberstore" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></p><p>In Austin for almost 23 years.</p><button type="button" id="bats">Release the bats 🦇</button></div></div></footer>
 <script src="script.js"></script>
 </body>
 </html>
