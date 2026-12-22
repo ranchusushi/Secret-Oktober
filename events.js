@@ -116,4 +116,3 @@ function show(){
 }
 search.addEventListener("input",show);
 show();
-if(today > "2027-02-20") document.getElementById("featured").hidden = true;

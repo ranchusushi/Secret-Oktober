@@ -9,8 +9,8 @@ function easter(y){
 function hoursFor(y,m,d){
   const key=m+"-"+d;
   const thanks=1+(4-new Date(y,10,1).getDay()+7)%7+21;
-  if(["1-1","7-4","12-24","12-25","12-31",easter(y),"11-"+thanks].includes(key))return null;
-  if(key==="11-"+(thanks-1))return [12,16];
+  if(["1-1","7-4","12-25",easter(y),"11-"+thanks].includes(key))return null;
+  if(["12-24","12-31","11-"+(thanks-1)].includes(key))return [12,16];
   if(key==="10-31")return [12,17];
   return [12,19];
 }
@@ -35,23 +35,19 @@ document.getElementById("day")?.addEventListener("input",e=>{
   out.textContent=h?"We’re open "+clock(h[0])+" to "+clock(h[1])+" that day.":"We’re closed that day.";
 });
 
-// Banner and highlighted rows for closures in the next 7 days
+// Banner and highlighted rows for special hours in the next 7 days
 const soon=[],nowDay=new Date(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date())+"T12:00");
 for(let i=0;i<7;i++){
   const d=new Date(nowDay);d.setDate(d.getDate()+i);
-  if(!hoursFor(d.getFullYear(),d.getMonth()+1,d.getDate())){
-    soon.push(d.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"}));
+  const h=hoursFor(d.getFullYear(),d.getMonth()+1,d.getDate());
+  if(!h||h[1]!==19){
+    soon.push(d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+": "+(h?clock(h[0])+" to "+clock(h[1]):"closed"));
     document.querySelector('tr[data-d="'+(d.getMonth()+1)+"-"+d.getDate()+'"]')?.classList.add("soon");
   }
 }
 const banner=document.getElementById("banner");
-if(banner&&soon.length){banner.textContent="Closed "+soon.join(" and ");banner.hidden=false;}
-document.querySelectorAll(".genre").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".genre").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const a=document.createElement("a");
-  a.href="sms:+15128974803";a.textContent="text the shop";
-  document.getElementById("pick").replaceChildren("Looking for "+b.textContent+"? Come in, or ",a," to ask what’s in.");
-}));
+if(banner&&soon.length){banner.textContent="Holiday hours · "+soon.join(" · ");banner.hidden=false;}
+document.querySelectorAll(".event").forEach(e=>{if(e.dataset.date<new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date()))e.hidden=true;});
 document.getElementById("bats")?.addEventListener("click",()=>{
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   for(let i=0;i<18;i++){
