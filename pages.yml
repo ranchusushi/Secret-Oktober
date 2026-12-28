@@ -56,3 +56,9 @@ content:
     path: photos.json
     fields:
       - {name: storefront, type: image, label: Storefront photo}
+  - name: calendar
+    label: Google Calendar
+    type: file
+    path: calendar.json
+    fields:
+      - {name: google_calendar_id, type: string, label: Google Calendar ID}
