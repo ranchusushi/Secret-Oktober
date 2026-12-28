@@ -1,6 +1,6 @@
 media:
-  input: public/images
-  output: /images
+  input: images
+  output: images
 content:
   - name: arrivals
     label: New arrivals
