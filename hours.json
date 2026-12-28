@@ -1,0 +1,34 @@
+{
+ "open": 12,
+ "close": 19,
+ "special": [
+  {
+   "date": "2026-12-24",
+   "name": "Christmas Eve",
+   "closed": false,
+   "open": 12,
+   "close": 16
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas Day",
+   "closed": true,
+   "open": 12,
+   "close": 16
+  },
+  {
+   "date": "2026-12-31",
+   "name": "New Year's Eve",
+   "closed": false,
+   "open": 12,
+   "close": 16
+  },
+  {
+   "date": "2027-01-01",
+   "name": "New Year's Day",
+   "closed": true,
+   "open": 12,
+   "close": 16
+  }
+ ]
+}

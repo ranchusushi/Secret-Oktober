@@ -1,0 +1,58 @@
+media:
+  input: images
+  output: images
+content:
+  - name: arrivals
+    label: New arrivals
+    type: file
+    path: arrivals.json
+    list: true
+    fields:
+      - {name: date, type: date}
+      - {name: name, type: string}
+      - {name: price, type: string}
+      - {name: photo, type: image}
+  - name: featured
+    label: Featured events
+    type: file
+    path: featured.json
+    list: true
+    fields:
+      - {name: name, type: string}
+      - {name: date, type: date}
+      - {name: when, type: string}
+      - {name: summary, type: string}
+      - {name: details, type: text}
+      - {name: image, type: image}
+  - name: listings
+    label: Austin event list
+    type: file
+    path: listings.json
+    list: true
+    fields:
+      - {name: date, type: date}
+      - {name: name, type: string}
+      - {name: place, type: string}
+  - name: hours
+    label: Hours
+    type: file
+    path: hours.json
+    fields:
+      - {name: open, type: number, label: "Usual opening (24-hour, 19 = 7 pm)"}
+      - {name: close, type: number, label: "Usual closing (24-hour, 19 = 7 pm)"}
+      - name: special
+        label: Holidays and special days
+        type: object
+        list: true
+        fields:
+        - {name: date, type: date}
+        - {name: name, type: string}
+        - {name: closed, type: boolean}
+        - {name: open, type: number, label: "Opens (24-hour, 19 = 7 pm)"}
+        - {name: close, type: number, label: "Closes (24-hour, 19 = 7 pm)"}
+  - name: photos
+    label: Photos
+    type: file
+    path: photos.json
+    fields:
+      - {name: storefront, type: image, label: Storefront photo}

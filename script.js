@@ -1,53 +1,52 @@
+// Hours and storefront photo come from hours.json and photos.json (edited in Pages CMS)
+const get = id => document.getElementById(id);
+const central = () => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date());
+const clock = h => { const hr = Math.floor(h), min = Math.round((h - hr) * 60);
+  return (hr % 12 || 12) + (min ? ":" + String(min).padStart(2,"0") : "") + (hr % 24 < 12 ? " am" : " pm"); };
+const nice = d => new Date(d + "T12:00").toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
+const json = file => fetch(file,{cache:"no-cache"}).then(r => r.json());
 
-function easter(y){
-  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
-  g=Math.floor((b-Math.floor((b+8)/25)+1)/3),h=(19*a+b-d-g+15)%30,
-  l=(32+2*e+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
-  return Math.floor(n/31)+"-"+(n%31+1);
-}
-// Returns [opening hour, closing hour] in 24-hour time, or null if closed
-function hoursFor(y,m,d){
-  const key=m+"-"+d;
-  const thanks=1+(4-new Date(y,10,1).getDay()+7)%7+21;
-  if(["1-1","7-4","12-25",easter(y),"11-"+thanks].includes(key))return null;
-  if(["12-24","12-31","11-"+(thanks-1)].includes(key))return [12,16];
-  if(key==="10-31")return [12,17];
-  return [12,19];
-}
-const clock=h=>(h%12||12)+(h<12?" am":" pm");
-function updateStatus(){
-  if(!document.getElementById("status"))return;
-  const t={};
-  new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"})
-    .formatToParts(new Date()).forEach(p=>t[p.type]=Number(p.value));
-  const h=hoursFor(t.year,t.month,t.day);
-  document.getElementById("status").textContent=
-    !h?"Closed today":
-    t.hour<h[0]?"Closed now. Opens today at "+clock(h[0]):
-    t.hour<h[1]?"Open now until "+clock(h[1]):"Closed for the day";
-}
-updateStatus();
-setInterval(updateStatus,60000);
-document.getElementById("day")?.addEventListener("input",e=>{
-  const out=document.getElementById("answer");
-  if(!e.target.value){out.textContent="";return;}
-  const h=hoursFor(...e.target.value.split("-").map(Number));
-  out.textContent=h?"We’re open "+clock(h[0])+" to "+clock(h[1])+" that day.":"We’re closed that day.";
+if(get("storefront")) json("photos.json").then(p => { if(p.storefront) get("storefront").src = p.storefront; });
+
+json("hours.json").then(data => {
+  const special = data.special || [];
+  const find = date => special.find(s => String(s.date).slice(0,10) === date);
+  const hoursFor = date => { const s = find(date);
+    return !s ? [data.open, data.close] : s.closed ? null : [s.open, s.close]; };
+  const words = h => h ? clock(h[0]) + " to " + clock(h[1]) : "Closed";
+  const today = central();
+  if(get("regular")) get("regular").textContent = "Open daily " + words([data.open,data.close]);
+
+  if(get("status")){
+    const update = () => {
+      const t = new Intl.DateTimeFormat("en-GB",{timeZone:"America/Chicago",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date()).split(":");
+      const now = Number(t[0]) + t[1] / 60, h = hoursFor(central());
+      get("status").textContent = !h ? "Closed today" : now < h[0] ? "Closed now. Opens today at " + clock(h[0]) :
+        now < h[1] ? "Open now until " + clock(h[1]) : "Closed for the day";
+    };
+    update(); setInterval(update,60000);
+  }
+
+  const week = new Date(today + "T12:00"); week.setDate(week.getDate() + 6);
+  const upcoming = special.map(s => String(s.date).slice(0,10)).filter(d => d >= today).sort();
+  const soon = [];
+  upcoming.forEach(date => {
+    const near = new Date(date + "T12:00") <= week;
+    if(near) soon.push(nice(date) + ": " + words(hoursFor(date)));
+    if(get("holidays")){
+      const row = get("holidays").insertRow();
+      row.insertCell().textContent = nice(date) + " · " + (find(date).name || "");
+      row.insertCell().textContent = words(hoursFor(date));
+      if(near) row.className = "soon";
+    }
+  });
+  if(get("banner") && soon.length){ get("banner").textContent = "Holiday hours · " + soon.join(" · "); get("banner").hidden = false; }
+  get("day")?.addEventListener("input", e => {
+    get("answer").textContent = !e.target.value ? "" : hoursFor(e.target.value) ?
+      "We’re open " + words(hoursFor(e.target.value)) + " that day." : "We’re closed that day.";
+  });
 });
 
-// Banner and highlighted rows for special hours in the next 7 days
-const soon=[],nowDay=new Date(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date())+"T12:00");
-for(let i=0;i<7;i++){
-  const d=new Date(nowDay);d.setDate(d.getDate()+i);
-  const h=hoursFor(d.getFullYear(),d.getMonth()+1,d.getDate());
-  if(!h||h[1]!==19){
-    soon.push(d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+": "+(h?clock(h[0])+" to "+clock(h[1]):"closed"));
-    document.querySelector('tr[data-d="'+(d.getMonth()+1)+"-"+d.getDate()+'"]')?.classList.add("soon");
-  }
-}
-const banner=document.getElementById("banner");
-if(banner&&soon.length){banner.textContent="Holiday hours · "+soon.join(" · ");banner.hidden=false;}
-document.querySelectorAll(".event").forEach(e=>{if(e.dataset.date<new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date()))e.hidden=true;});
 document.getElementById("bats")?.addEventListener("click",()=>{
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   for(let i=0;i<18;i++){
